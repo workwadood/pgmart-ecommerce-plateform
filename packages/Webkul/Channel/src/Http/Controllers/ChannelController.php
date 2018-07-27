@@ -94,7 +94,7 @@ class ChannelController extends Controller
      */
     public function edit($id)
     {
-        $channel = $this->channel->findOrFail($id);
+        $channel = $this->channel->findOrFail($id, ['*'], ['locales', 'currencies']);
 
         return view($this->_config['view'], compact('channel'));
     }
