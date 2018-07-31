@@ -21,4 +21,19 @@ class ProductRepository extends Repository
     {
         return 'Webkul\Product\Models\Product';
     }
+
+    /**
+     * @param array $data
+     * @return mixed
+     */
+    public function create(array $data)
+    {
+        $product = $this->model->create($data);
+
+        foreach ($data['super_attributes'] as $attributeId => $attribute) {
+            $product->super_attributes()->attach($attributeId);
+        }
+
+        return $product;
+    }
 }
