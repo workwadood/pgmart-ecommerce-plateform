@@ -9,7 +9,6 @@ use Illuminate\Support\Facades\DB;
 use Webkul\Ui\DataGrid\Helpers\Column;
 use Webkul\Ui\DataGrid\Helpers\Pagination;
 use Webkul\Ui\DataGrid\Helpers\Css;
-use Webkul\Ui\DataGrid\Helpers\MassAction;
 use URL;
 
 class DataGrid
@@ -105,6 +104,13 @@ class DataGrid
     protected $css;
 
     /**
+     * Actions $action
+     * @var action
+     */
+
+    protected $actions;
+
+    /**
      * URL parse $parsed
      * @var parse
      */
@@ -135,9 +141,9 @@ class DataGrid
         // list($name, $select, $table, $join, $columns) = array_values($args);
         $name = $select = $aliased = $table = false;
         $join = $columns = $filterable = $searchable =
-        $massoperations = $css = $operators = [];
+        $massoperations = $css = $operators = $actions = [];
         extract($args);
-        return $this->build($name, $select, $filterable, $searchable, $massoperations, $aliased, $perpage, $table, $join, $columns, $css, $operators);
+        return $this->build($name, $select, $filterable, $searchable, $massoperations, $aliased, $perpage, $table, $join, $columns, $css, $operators,$actions);
     }
 
     //starts buikding the queries on the basis of selects, joins and filter with
@@ -156,6 +162,7 @@ class DataGrid
         array $columns = null,
         array $css = [],
         array $operators = [],
+        array $actions = [],
         Pagination $pagination = null
     ) {
         $this->request = Request::capture();
@@ -171,6 +178,7 @@ class DataGrid
         $this->addColumns($columns, true);
         $this->setCss($css);
         $this->setOperators($operators);
+        $this->setActions($actions);
         // $this->addPagination($pagination);
         return $this;
     }
@@ -309,6 +317,17 @@ class DataGrid
     // }
 
     /**
+     * Section actions bag
+     * here.
+     * @return $this
+     */
+
+    public function setActions($actions = []) {
+        $this->actions = $actions ?: [];
+        return $this;
+    }
+
+    /**
      * Add Columns.
      *
      * @return $this
@@ -421,12 +440,16 @@ class DataGrid
     {
         $select = [];
         foreach ($this->columns as $column) {
-            $select[] = $column->name;
+            $select[] = $column->name.' as '.$column->alias;
         }
+
         $this->query->select(...$select);
+
         if ($this->select) {
             $this->query->addselect($this->select);
         }
+
+        // dd($this->query);
     }
 
     /**
@@ -687,7 +710,10 @@ class DataGrid
             if (!empty($parsed)) {
                 $this->getQueryWithFilters();
             }
+            // $this->results = $this->query->get();
+            // return $this->results;
             $this->results = $this->query->get();
+            $this->results = $this->query->paginate($this->perpage)->appends(request()->except('page'));
             return $this->results;
 
         } else {
@@ -719,6 +745,7 @@ class DataGrid
             'filterable' =>$this->filterable,
             'operators' => $this->operators,
             'massoperations' => $this->massoperations,
+            'actions' => $this->actions,
         ]);
     }
 }
