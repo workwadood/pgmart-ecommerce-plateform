@@ -7,7 +7,7 @@ use Webkul\Ui\DataGrid\Facades\DataGrid;
 
 
 /**
- * Countries DataGrid
+ * Attributes Family DataGrid
  *
  * @author    Prashant Singh <prashant.singh852@webkul.com> @prashant-webkul
  * @copyright 2018 Webkul Software Pvt Ltd (http://www.webkul.com)
@@ -71,21 +71,21 @@ class AttributeFamilyDataGrid
 
                 [
                     'name' => 'id',
-                    'alias' => 'attribute_family_id',
+                    'alias' => 'attributeFamilyId',
                     'type' => 'number',
                     'label' => 'ID',
                     'sortable' => true,
                 ],
                 [
                     'name' => 'code',
-                    'alias' => 'attribute_family_code',
+                    'alias' => 'attributeFamilyCode',
                     'type' => 'string',
                     'label' => 'Code',
                     'sortable' => true,
                 ],
                 [
                     'name' => 'name',
-                    'alias' => 'attribute_family_name',
+                    'alias' => 'attributeFamilyName',
                     'type' => 'string',
                     'label' => 'Code',
                     'sortable' => true,
@@ -95,19 +95,19 @@ class AttributeFamilyDataGrid
             'filterable' => [
                 [
                     'column' => 'id',
-                    'alias' => 'attribute_family_id',
+                    'alias' => 'attributeFamilyId',
                     'type' => 'number',
                     'label' => 'ID',
                 ],
                 [
                     'column' => 'code',
-                    'alias' => 'attribute_family_code',
+                    'alias' => 'attributeFamilyCode',
                     'type' => 'string',
                     'label' => 'Code',
                 ],
                 [
                     'column' => 'name',
-                    'alias' => 'attribute_family_name',
+                    'alias' => 'attributeFamilyName',
                     'type' => 'string',
                     'label' => 'Name',
                 ],

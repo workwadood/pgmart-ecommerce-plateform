@@ -70,27 +70,27 @@ class SliderDataGrid
 
                 [
                     'name' => 's.id',
-                    'alias' => 'slider_id',
+                    'alias' => 'sliderId',
                     'type' => 'number',
                     'label' => 'ID',
                     'sortable' => true,
                 ],
                 [
                     'name' => 's.title',
-                    'alias' => 'slider_title',
+                    'alias' => 'sliderTitle',
                     'type' => 'string',
                     'label' => 'title',
                 ],
                 [
                     'name' => 's.channel_id',
-                    'alias' => 'channel_id',
+                    'alias' => 'channelId',
                     'type' => 'string',
                     'label' => 'Channel ID',
                     'sortable' => true,
                 ],
                 [
                     'name' => 'c.name',
-                    'alias' => 'channel_name',
+                    'alias' => 'channelName',
                     'type' => 'string',
                     'label' => 'Channel Name',
                     'sortable' => true,

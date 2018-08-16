@@ -70,21 +70,21 @@ class LocalesDataGrid
 
                 [
                     'name' => 'id',
-                    'alias' => 'locale_id',
+                    'alias' => 'localeId',
                     'type' => 'number',
                     'label' => 'ID',
                     'sortable' => true,
                 ],
                 [
                     'name' => 'code',
-                    'alias' => 'locale_code',
+                    'alias' => 'localeCode',
                     'type' => 'string',
                     'label' => 'Code',
                     'sortable' => true,
                 ],
                 [
                     'name' => 'name',
-                    'alias' => 'locale_name',
+                    'alias' => 'localeName',
                     'type' => 'string',
                     'label' => 'Name',
                     'sortable' => true,
@@ -97,19 +97,19 @@ class LocalesDataGrid
             'filterable' => [
                 [
                     'column' => 'id',
-                    'alias' => 'locale_id',
+                    'alias' => 'localeId',
                     'type' => 'number',
                     'label' => 'ID',
                 ],
                 [
                     'column' => 'code',
-                    'alias' => 'locale_code',
+                    'alias' => 'localeCode',
                     'type' => 'string',
                     'label' => 'Code',
                 ],
                 [
                     'column' => 'name',
-                    'alias' => 'locale_name',
+                    'alias' => 'localeName',
                     'type' => 'string',
                     'label' => 'Name',
                 ],
