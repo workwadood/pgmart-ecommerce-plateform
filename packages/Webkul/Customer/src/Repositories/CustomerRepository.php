@@ -2,7 +2,7 @@
 
 namespace Webkul\Customer\Repositories;
 
-use Webkul\Customer\Eloquent\Repository;
+use Webkul\Core\Eloquent\Repository;
 
 /**
  * Customer Reposotory
@@ -45,7 +45,7 @@ class CustomerRepository extends Repository
 
     public function update(array $data, $id, $attribute = "id")
     {
-        $customer = $this->findOrFail($id);
+        $customer = $this->find($id);
 
         $customer->update($data);
 
