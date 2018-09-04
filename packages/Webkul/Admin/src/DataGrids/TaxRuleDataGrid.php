@@ -26,7 +26,7 @@ class TaxRuleDataGrid
         return DataGrid::make([
 
             'name' => 'Tax Rule',
-            'table' => 'tax_rules as tr',
+            'table' => 'tax_categories as tr',
             'select' => 'tr.id',
             'perpage' => 10,
             'aliased' => true, //use this with false as default and true in case of joins
