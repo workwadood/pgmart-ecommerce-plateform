@@ -3,7 +3,7 @@
 namespace Webkul\Shipping\Carriers;
 
 use Config;
-use Webkul\Cart\Models\CartShipping;
+use Webkul\Cart\Models\CartShippingRate;
 use Webkul\Shipping\Facades\Shipping;
 
 /**
@@ -19,12 +19,17 @@ class FlatRate extends AbstractShipping
      */
     protected $code  = 'flatrate';
 
+    /**
+     * Returns rate for flatrate
+     *
+     * @return array
+     */
     public function calculate()
     {
         if(!$this->isAvailable())
             return false;
 
-        $object = new CartShipping;
+        $object = new CartShippingRate;
 
         $object->carrier = 'flatrate';
         $object->carrier_title = $this->getConfigData('title');
