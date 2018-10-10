@@ -40,7 +40,6 @@ class NewProductListComposer
      */
     public function compose(View $view)
     {
-        // dd($mytime = \Carbon\Carbon::now());
         $products = $this->product->getNewProducts();
 
         $view->with('products', $products);
