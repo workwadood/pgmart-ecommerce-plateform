@@ -1,18 +1,24 @@
 @component('shop::emails.layouts.master')
-    <div style="text-align: center;">
-        <a href="{{ config('app.url') }}">
-            <img src="{{ bagisto_asset('images/logo.svg') }}">
-        </a>
-    </div>
 
-    <div style="padding: 30px;">
-        {{ $data['content'] }}
+    <div>
+        <div style="text-align: center;">
+            <a href="{{ config('app.url') }}">
+                <img src="{{ bagisto_asset('images/logo.svg') }}">
+            </a>
+        </div>
+
+        <div  style="font-size:16px; color:#242424; font-weight:600; margin-top: 60px; margin-bottom: 15px">
+            {{ __('shop::app.subscription.title') }}
+        </div>
 
         <div>
-            You Can Unsubscribe From The List By Clicking Link Below.
+            {{ __('shop::app.subscription.message') }}
         </div>
-        <span>
-            <a href="{{ route('shop.unsubscribe', $data['token']) }}" class="btn btn-success btn-md">{{ __('shop::app.subscription.unsubscribe') }}</a>
-        </span>
+
+        <div  style="margin-top: 40px; text-align: center">
+            <a href="{{ route('shop.unsubscribe', $data['token']) }}" href="#" style="font-size: 16px;
+            color: #FFFFFF; text-align: center; background: #0031F0; padding: 10px 100px;text-decoration: none;"> {{ __('shop::app.subscription.unsubscribe') }} </a>
+        </div>
     </div>
+
 @endcomponent
