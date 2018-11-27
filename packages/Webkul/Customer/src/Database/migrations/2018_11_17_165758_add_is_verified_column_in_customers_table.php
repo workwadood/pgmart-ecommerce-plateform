@@ -14,7 +14,9 @@ class AddIsVerifiedColumnInCustomersTable extends Migration
     public function up()
     {
         Schema::table('customers', function (Blueprint $table) {
-            $table->boolean('is_verified')->nullable()->after('subscribed_to_news_letter');
+            $table->boolean('is_verified')->default(0)->after('subscribed_to_news_letter');
+            $table->string('token')->nullable()->after('is_verified');
+            $table->dropColumn('gender');
         });
     }
 
@@ -27,6 +29,8 @@ class AddIsVerifiedColumnInCustomersTable extends Migration
     {
         Schema::table('customers', function (Blueprint $table) {
             $table->dropColumn('is_verified');
+            $table->dropColumn('token');
+            $table->enum('gender', ['Male', 'Female'])->after('last_name');
         });
     }
 }
