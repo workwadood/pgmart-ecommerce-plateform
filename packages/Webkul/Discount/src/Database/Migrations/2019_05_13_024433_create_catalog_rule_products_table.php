@@ -16,7 +16,7 @@ class CreateCartRuleProductsTable extends Migration
         Schema::create('catalog_rule_products', function (Blueprint $table) {
             $table->increments('id');
             $table->integer('cart_rule_id')->unsigned();
-            $table->foreign('cart_rule_id')->references('id')->on('cart_rules');
+            $table->foreign('cart_rule_id')->references('id')->on('cart_rules')->onDelete('cascade');
             $table->timestamps();
         });
     }
