@@ -21,16 +21,17 @@ class CreateCatalogRulesTable extends Migration
 
         Schema::create('catalog_rules', function (Blueprint $table) {
             $table->increments('id');
-            $table->string('name');
+            $table->string('name')->nullable();
             $table->string('description')->nullable();
-            $table->datetime('starts_from');
-            $table->datetime('ends_till');
-            $table->json('conditions');
-            $table->json('actions');
-            $table->boolean('end_other_rules');
-            $table->integer('sort_order')->unsigned();
-            $table->string('action_type');
-            $table->string('discount_amount');
+            $table->datetime('starts_from')->nullable();
+            $table->datetime('ends_till')->nullable();
+            $table->boolean('status')->default(1);
+            $table->json('conditions')->nullable();
+            $table->json('actions')->nullable();
+            $table->boolean('end_other_rules')->default(1);
+            $table->integer('sort_order')->unsigned()->default(0);
+            $table->string('action_type')->nullable();
+            $table->decimal('discount_amount', 12, 4)->default(0.0000);
             $table->timestamps();
         });
     }
