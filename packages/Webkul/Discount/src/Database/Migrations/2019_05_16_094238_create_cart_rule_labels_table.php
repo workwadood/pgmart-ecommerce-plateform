@@ -19,7 +19,7 @@ class CreateCartRuleLabelsTable extends Migration
             $table->foreign('locale_id')->references('id')->on('locales');
             $table->integer('cart_rule_id')->unsigned();
             $table->foreign('cart_rule_id')->references('id')->on('cart_rules')->onDelete('cascade');
-            $table->text('label');
+            $table->text('label')->nullable();
             $table->timestamps();
         });
     }
