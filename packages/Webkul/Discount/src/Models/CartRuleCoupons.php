@@ -8,7 +8,7 @@ use Webkul\Discount\Models\CartRuleProxy as CartRule;
 
 class CartRuleCoupons extends Model implements CartRuleCouponsContract
 {
-    protected $table = 'cartrule_coupons';
+    protected $table = 'cart_rule_coupons';
 
     protected $guarded = ['created_at', 'updated_at'];
 
