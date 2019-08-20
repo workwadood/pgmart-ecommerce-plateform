@@ -27,4 +27,14 @@ class Virtual extends AbstractType
         'admin::catalog.products.accordians.categories',
         'admin::catalog.products.accordians.product-links'
     ];
+
+    /**
+     * Return true if this product can have inventory
+     *
+     * @return boolean
+     */
+    public function isStockable()
+    {
+        return false;
+    }
 }
