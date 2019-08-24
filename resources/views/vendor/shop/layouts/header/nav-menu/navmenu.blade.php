@@ -4,10 +4,15 @@
 
 $categories = [];
 
-foreach (app('Webkul\Category\Repositories\CategoryRepository')->getVisibleCategoryTree(core()->getCurrentChannel()->root_category_id) as $category) {
+foreach (app('Webkul\CustomerGroupCatalog\Repositories\CategoryRepository')->getVisibleCategoryTree(core()->getCurrentChannel()->root_category_id) as $category) {
     if ($category->slug)
         array_push($categories, $category);
 }
+
+$cmsPages = app('Webkul\CMS\Repositories\CMSRepository')->findWhere([
+    'channel_id' => core()->getCurrentChannel()->id,
+    'locale_id' => core()->getCurrentLocale()->id
+]);
 
 ?>
 
@@ -22,13 +27,27 @@ foreach (app('Webkul\Category\Repositories\CategoryRepository')->getVisibleCateg
 <script type="text/x-template" id="category-nav-template">
 
     <ul class="nav">
-        <category-item
-            v-for="(item, index) in items"
-            :key="index"
-            :url="url"
-            :item="item"
-            :parent="index">
-        </category-item>
+        <li>
+            <a href="{{ route('shop.home.index') }}">Home</a>
+        </li>
+
+        <li>
+            <a>Catalog</a>
+
+            <category-item
+                v-for="(item, index) in items"
+                :key="index"
+                :url="url"
+                :item="item"
+                :parent="index">
+            </category-item>
+        </li>
+
+        @foreach($cmsPages as $cmsPage)
+            <li>
+                <a href="{{ route('shop.cms.page', $cmsPage->url_key) }}">{{ $cmsPage->page_title }}</a>
+            </li>
+        @endforeach
     </ul>
 
 </script>
@@ -133,5 +152,26 @@ foreach (app('Webkul\Category\Repositories\CategoryRepository')->getVisibleCateg
     });
 </script>
 
+<script>
+    $(document).ready(function () {
+        $('.nav > li > li').css('display', 'none');
+
+        $('.nav > li').mouseenter(function () {
+            $('.nav > li > li').css('display', 'block');
+        });
+
+        $('.nav > li').mouseleave(function () {
+            $('.nav > li > li').css('display', 'none');
+        });
+
+        $('ul > li li').css('background', 'white');
+
+        $('ul > li li').css('border', '1px solid #c7c7c7');
+
+        $('ul > li li').css('border-right', '1px solid #c7c7c7');
+
+        $('.header .header-bottom .nav > li').css('z-index', '1');
+    });
+</script>
 
 @endpush
