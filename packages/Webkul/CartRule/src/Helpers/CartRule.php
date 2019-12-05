@@ -8,6 +8,7 @@ use Webkul\CartRule\Repositories\CartRuleCouponRepository;
 use Webkul\CartRule\Repositories\CartRuleCouponUsageRepository;
 use Webkul\CartRule\Repositories\CartRuleCustomerRepository;
 use Webkul\Customer\Repositories\CustomerGroupRepository;
+use Webkul\Rule\Helpers\Validator;
 use Webkul\Checkout\Facades\Cart;
 
 class CartRule
@@ -67,7 +68,7 @@ class CartRule
      * @param  Webkul\CartRule\Repositories\CartRuleCouponUsageRepository $cartRuleCouponUsageRepository
      * @param  Webkul\CartRule\Repositories\CartRuleCustomerRepository    $cartRuleCustomerRepository
      * @param  Webkul\Customer\Repositories\CustomerGroupRepository       $customerGroupRepository
-     * @param  Webkul\CartRule\Helpers\Validator                          $validator
+     * @param  Webkul\Rule\Helpers\Validator                              $validator
      * @return void
      */
     public function __construct(
@@ -451,7 +452,7 @@ class CartRule
 
         $coupon = $this->cartRuleCouponRepository->findOneByField('code', $cart->coupon_code);
 
-        if (! in_array($coupon->cart_rule_id, explode(',', $cart->applied_cart_rule_ids)))
+        if (! $coupon || ! in_array($coupon->cart_rule_id, explode(',', $cart->applied_cart_rule_ids)))
             Cart::removeCouponCode();
     }
 }
