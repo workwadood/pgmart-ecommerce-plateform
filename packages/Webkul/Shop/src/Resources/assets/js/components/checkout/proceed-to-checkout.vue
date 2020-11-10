@@ -1,11 +1,12 @@
 <template>
-    <a :href="href" class="btn btn-lg btn-primary" v-text="text" @click="checkMinimumOrder($event)"></a>
+    <a :href="href" :class="addClass" v-text="text" @click="checkMinimumOrder($event)"></a>
 </template>
 
 <script>
 export default {
     props: [
         'href',
+        'addClass',
         'text',
         'cartDetails',
         'minimumOrderAmount',
