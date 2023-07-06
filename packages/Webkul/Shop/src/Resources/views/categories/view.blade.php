@@ -10,15 +10,15 @@
     </div>
 
     {{-- Product Listing --}}
-    <v-category
-        src="{{ route('shop.api.products.index', ['category_id' => $category->id]) }}"
-        category-id="{{ $category->id }}"
-    >
+    <v-category>
         <x-shop::shimmer.categories.view></x-shop::shimmer.categories.view>
     </v-category>
 
     @pushOnce('scripts')
-        <script type="text/x-template" id="v-category-template">
+        <script 
+            type="text/x-template" 
+            id="v-category-template"
+        >
             <div class="container px-[60px] max-lg:px-[30px] max-sm:px-[15px]">
                 <div class="flex gap-[40px] mt-[40px] items-start max-lg:gap-[20px]">
                     <!-- Product Listing Filters -->
@@ -46,14 +46,17 @@
                                     <x-shop::products.card
                                         ::mode="'list'"
                                         v-for="product in products"
-                                    ></x-shop::products.card>
+                                    >
+                                    </x-shop::products.card>
                                 </template>
 
                                 <template v-else>
                                     <div class="grid items-center justify-items-center w-max m-auto h-[476px] place-content-center">
                                         <img src="{{ bagisto_asset('images/thank-you.png') }}"/>
                                   
-                                        <p class="text-[20px]">@lang('shop::app.categories.view.empty')</p>
+                                        <p class="text-[20px]">
+                                            @lang('shop::app.categories.view.empty')
+                                        </p>
                                     </div>
                                 </template>
                             </template>
@@ -75,7 +78,8 @@
                                         <x-shop::products.card
                                             ::mode="'grid'"
                                             v-for="product in products"
-                                        ></x-shop::products.card>
+                                        >
+                                        </x-shop::products.card>
                                     </div>
                                 </template>
 
@@ -83,7 +87,9 @@
                                     <div class="grid items-center justify-items-center w-max m-auto h-[476px] place-content-center">
                                         <img src="{{ bagisto_asset('images/thank-you.png') }}"/>
                                         
-                                        <p class="text-[20px]">@lang('shop::app.categories.view.empty')</p>
+                                        <p class="text-[20px]">
+                                            @lang('shop::app.categories.view.empty')
+                                        </p>
                                     </div>
                                 </template>
                             </template>
@@ -92,7 +98,7 @@
                         <!-- Load More Button -->
                         <button
                             class="block mx-auto text-navyBlue text-base w-max font-medium py-[11px] px-[43px] border rounded-[18px] border-navyBlue bg-white mt-[60px] text-center"
-                            @click="loadMoreProducts()"
+                            @click="loadMoreProducts"
                             v-if="links.next"
                         >
                             @lang('shop::app.categories.view.load-more')
@@ -105,11 +111,6 @@
         <script type="module">
             app.component('v-category', {
                 template: '#v-category-template',
-
-                props: [
-                    'src',
-                    'categoryId',
-                ],
 
                 data() {
                     return {
@@ -159,7 +160,9 @@
                     },
 
                     getProducts() {
-                        this.$axios.get(this.src, { params: this.queryParams })
+                        this.$axios.get("{{ route('shop.api.products.index', ['category_id' => $category->id]) }}", { 
+                            params: this.queryParams 
+                        })
                             .then(response => {
                                 this.isLoading = false;
 
