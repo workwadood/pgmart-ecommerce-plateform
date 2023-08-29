@@ -1,7 +1,4 @@
-<div
-    class="min-w-[0] max-w-[0] transition-all duration-300 [&>*]:whitespace-nowrap"
-    :class="[showFilters ? '!min-w-[344px] !max-w-[344px] pr-[10px]': 'overflow-hidden']"
->
+<div>
     <!-- Custom Filter -->
     <x-admin::accordion class="w-full rounded-[4px] border border-gray-300 bg-white shadow-[0px_8px_10px_0px_rgba(0,_0,_0,_0.2)]">
         <x-slot:header>
@@ -12,6 +9,7 @@
 
         <x-slot:content>
             <div v-for="column in available.columns">
+                <!-- Date Range -->
                 <div v-if="column.type === 'date_range'">
                     <div class="flex items-center justify-between">
                         <p
@@ -93,10 +91,9 @@
                             </p>
                         </div>
                     </div>
-
-                    {{-- <hr class="mb-2"> --}}
                 </div>
 
+                <!-- Date Time Range -->
                 <div v-else-if="column.type === 'datetime_range'">
                     <div class="flex items-center justify-between">
                         <p
@@ -151,7 +148,7 @@
                             <input
                                 type="column.input_type"
                                 value=""
-                                class="flex w-full min-h-[39px] px-3 py-2 rounded-[6px] text-[14px] text-gray-600 transition-all hover:border-gray-400"
+                                class="flex w-full min-h-[39px] px-3 py-2 rounded-[6px] border text-[14px] text-gray-600 transition-all hover:border-gray-400"
                                 :name="`${column.index}[to]`"
                                 :placeholder="column.label"
                                 :ref="`${column.index}[from]`"
@@ -178,10 +175,9 @@
                             </p>
                         </div>
                     </div>
-
-                    <hr class="mb-2">
                 </div>
 
+                <!-- Rest -->
                 <div v-else>
                     <div class="flex items-center justify-between">
                         <p
