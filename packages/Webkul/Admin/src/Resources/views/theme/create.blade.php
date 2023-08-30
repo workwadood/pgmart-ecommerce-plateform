@@ -278,10 +278,10 @@
                         <div class="p-[16px] bg-white rounded box-shadow">
                             <div class="flex gap-x-[10px] justify-between items-center">
                                 <div class="flex flex-col gap-[4px]">
-                                    <p class="text-[16px] text-gray-800 font-semibold">Product Carousel Filters</p>
+                                    <p class="text-[16px] text-gray-800 font-semibold">Product Carousel</p>
 
                                     <p class="text-[12px] text-gray-500 font-medium">
-                                        Product Carousel related theme customization
+                                        Showcase products elegantly with a dynamic and responsive product carousel.
                                     </p>
                                 </div>
                 
@@ -364,10 +364,10 @@
                                 </x-admin::form.control-group.error>
                             </x-admin::form.control-group>
 
-                            <div v-if="filters.length">
+                            <div v-if="options.filters.length">
                                 <div
                                     class="flex gap-[10px] justify-between p-[16px] !pl-0 border-b-[1px] border-slate-300"
-                                    v-for="filter in filters"
+                                    v-for="filter in options.filters"
                                 >
                                     <input type="hidden" :name="'options[filters][' + filter.key +']'" :value="filter.value"> 
 
@@ -589,21 +589,23 @@
 
                 data() {
                     return {
-                        filters: [],
+                        options: {
+                            filters: [],
+                        },
                     };
                 },
 
                 methods: {
                     addFilter(params) {
-                        this.filters.push(params);
+                        this.options.filters.push(params);
 
                         this.$refs.productFilterModal.toggle();
                     },
 
                     remove(filter) {
-                        let index = this.filters.indexOf(filter);
+                        let index = this.options.filters.indexOf(filter);
 
-                        this.filters.splice(index, 1);
+                        this.options.filters.splice(index, 1);
                     }
                 }
             });
@@ -620,10 +622,10 @@
                         <div class="p-[16px] bg-white rounded box-shadow">
                             <div class="flex gap-x-[10px] justify-between items-center">
                                 <div class="flex flex-col gap-[4px]">
-                                    <p class="text-[16px] text-gray-800 font-semibold">Category Carousel Filter</p>
+                                    <p class="text-[16px] text-gray-800 font-semibold">Category Carousel</p>
     
                                     <p class="text-[12px] text-gray-500 font-medium">
-                                        Category Carousel related theme customization
+                                        Display dynamic categories attractively using a responsive category carousel.
                                     </p>
                                 </div>
                 
@@ -706,10 +708,10 @@
                                 </x-admin::form.control-group.error>
                             </x-admin::form.control-group>
     
-                            <div v-if="filters.length">
+                            <div v-if="options.filters.length">
                                 <div
                                     class="flex gap-[10px] justify-between p-[16px] !pl-0 border-b-[1px] border-slate-300"
-                                    v-for="filter in filters"
+                                    v-for="filter in options.filters"
                                 >
                                     <input type="hidden" :name="'options[filters][' + filter.key +']'" :value="filter.value"> 
     
@@ -931,21 +933,23 @@
     
                 data() {
                     return {
-                        filters: [],
+                        options: {
+                            filters: [],
+                        },
                     };
                 },
     
                 methods: {
                     addFilter(params) {
-                        this.filters.push(params);
+                        this.options.filters.push(params);
     
                         this.$refs.categoryFilterModal.toggle();
                     },
     
                     remove(filter) {
-                        let index = this.filters.indexOf(filter);
+                        let index = this.options.filters.indexOf(filter);
     
-                        this.filters.splice(index, 1);
+                        this.options.filters.splice(index, 1);
                     }
                 }
             });
@@ -962,10 +966,10 @@
                         <div class="p-[16px] bg-white rounded box-shadow">
                             <div class="flex gap-x-[10px] justify-between items-center">
                                 <div class="flex flex-col gap-[4px]">
-                                    <p class="text-[16px] text-gray-800 font-semibold">Category Carousel Filter</p>
+                                    <p class="text-[16px] text-gray-800 font-semibold">Static Content</p>
     
                                     <p class="text-[12px] text-gray-500 font-medium">
-                                        Category Carousel related theme customization
+                                        Improve engagement with concise, informative static content for your audience.
                                     </p>
                                 </div>
                 
@@ -988,8 +992,8 @@
 
                                 <x-admin::form.control-group.control
                                     type="hidden"
-                                    name="html"
-                                    v-model="html"
+                                    name="options[html]"
+                                    v-model="options.html"
                                 >
                                 </x-admin::form.control-group.control>
 
@@ -1004,8 +1008,8 @@
 
                                 <x-admin::form.control-group.control
                                     type="hidden"
-                                    name="css"
-                                    v-model="css"
+                                    name="options[css]"
+                                    v-model="options.css"
                                 >
                                 </x-admin::form.control-group.control>
 
@@ -1105,9 +1109,10 @@
 
                 data() {
                     return {
-                        html: '',
-
-                        css: '',
+                        options:{
+                            html: '',
+                            css: '',
+                        }
                     };
                 },
 
@@ -1123,13 +1128,13 @@
                             this._html = new CodeMirror(this.$refs.html, {
                                 lineNumbers: true,
                                 tabSize: 2,
-                                value: this.html,
+                                value: this.options.html,
                                 mode: 'html',
                                 theme: 'monokai'
                             });
 
                             this._html.on('changes', () => {
-                                this.html = this._html.getValue();
+                                this.options.html = this._html.getValue();
                             });
                         }, 0);
                     },
@@ -1139,13 +1144,13 @@
                             this._css = new CodeMirror(this.$refs.css, {
                                 lineNumbers: true,
                                 tabSize: 2,
-                                value: this.css,
+                                value: this.options.css,
                                 mode: 'css',
                                 theme: 'monokai'
                             });
 
                             this._css.on('changes', () => {
-                                this.css = this._css.getValue();
+                                this.options.css = this._css.getValue();
                             });
                         }, 0);
                     },
@@ -1233,7 +1238,7 @@
             });
         </script>
 
-        {{-- Code mirror CDN --}}
+        {{-- Code mirror script CDN --}}
         <script
             type="text/javascript"
             src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.52.2/codemirror.min.js"
@@ -1242,6 +1247,7 @@
     @endPushOnce
 
     @pushOnce('styles')
+        {{-- Code mirror style cdn --}}
         <link 
             rel="stylesheet"
             href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.52.2/codemirror.min.css"
