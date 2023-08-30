@@ -15,9 +15,13 @@ class InvoicedNotification extends Mailable
      * Create a new message instance.
      *
      * @param  \Webkul\Customer\Contracts\Invoice  $invoice
+     * @param  string  $email
      * @return void
      */
-    public function __construct(public $invoice)
+    public function __construct(
+        public $invoice,
+        public $email = null
+    )
     {
     }
 
@@ -29,7 +33,7 @@ class InvoicedNotification extends Mailable
     public function build()
     {
         return $this->from(core()->getSenderEmailDetails()['email'], core()->getSenderEmailDetails()['name'])
-            ->to($this->invoice->order->customer_email, $this->invoice->order->customer_full_name)
+            ->to($this->email ?? $this->invoice->order->customer_email, $this->invoice->order->customer_full_name)
             ->subject(trans('admin::app.emails.orders.invoiced.subject'))
             ->view('admin::emails.orders.invoiced');
     }
