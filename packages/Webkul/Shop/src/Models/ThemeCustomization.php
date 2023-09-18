@@ -3,13 +3,31 @@
 namespace Webkul\Shop\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
+use Webkul\Core\Eloquent\TranslatableModel;
+use Webkul\Core\Models\ChannelProxy;
 use Webkul\Shop\Contracts\ThemeCustomization as ThemeCustomizationContract;
 
 
-class ThemeCustomization extends Model implements ThemeCustomizationContract
+class ThemeCustomization extends TranslatableModel implements ThemeCustomizationContract
 {
     use HasFactory;
+
+    /**
+     * The attributes that are translatable.
+     *
+     * @var array
+     */
+    public $translatedAttributes = [
+        'options',
+        'name',
+    ];
+
+    /**
+     * With the translations given attributes
+     *
+     * @var array
+     */
+    protected $with = ['translations'];
 
     /**
      * Image carousel precision.
@@ -67,4 +85,12 @@ class ThemeCustomization extends Model implements ThemeCustomizationContract
         'sort_order',
         'status',
     ];
+
+    /**
+     * Get the channels.
+     */
+    public function channels()
+    {
+        return $this->belongsToMany(ChannelProxy::modelClass(), 'theme_customization_channels');
+    }
 }
