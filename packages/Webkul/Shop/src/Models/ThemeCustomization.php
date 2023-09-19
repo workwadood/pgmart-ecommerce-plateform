@@ -3,13 +3,37 @@
 namespace Webkul\Shop\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
+use Webkul\Core\Eloquent\TranslatableModel;
+use Webkul\Core\Models\ChannelProxy;
 use Webkul\Shop\Contracts\ThemeCustomization as ThemeCustomizationContract;
 
 
-class ThemeCustomization extends Model implements ThemeCustomizationContract
+class ThemeCustomization extends TranslatableModel implements ThemeCustomizationContract
 {
     use HasFactory;
+
+    /**
+     * Set default locale
+     *
+     * @var string
+     */
+    protected $defaultLocale = 'en';
+
+    /**
+     * The attributes that are translatable.
+     *
+     * @var array
+     */
+    public $translatedAttributes = [
+        'options',
+    ];
+
+    /**
+     * With the translations given attributes
+     *
+     * @var array
+     */
+    protected $with = ['translations'];
 
     /**
      * Image carousel precision.
