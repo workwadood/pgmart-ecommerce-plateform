@@ -5,7 +5,7 @@ namespace Webkul\Admin\Http\Controllers;
 class DataGridController extends Controller
 {
     /**
-     * Search.
+     * Look up.
      */
     public function lookUp()
     {
@@ -14,7 +14,7 @@ class DataGridController extends Controller
 
             'repository' => ['required'],
 
-            'column' => ['required', 'array'],
+            'column'       => ['required', 'array'],
             'column.label' => ['required'],
             'column.value' => ['required'],
         ]);
