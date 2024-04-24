@@ -12,7 +12,13 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('orders', function (Blueprint $table) {
-            $table->decimal('sub_total_incl_tax', 12, 4)->default(0)->after('base_shipping_discount_amount');
+            $table->decimal('shipping_tax_amount', 12, 4)->default(0)->after('base_shipping_discount_amount');
+            $table->decimal('base_shipping_tax_amount', 12, 4)->default(0)->after('shipping_tax_amount');
+
+            $table->decimal('shipping_tax_refunded', 12, 4)->default(0)->after('base_shipping_tax_amount');
+            $table->decimal('base_shipping_tax_refunded', 12, 4)->default(0)->after('shipping_tax_refunded');
+
+            $table->decimal('sub_total_incl_tax', 12, 4)->default(0)->after('base_shipping_tax_refunded');
             $table->decimal('base_sub_total_incl_tax', 12, 4)->default(0)->after('sub_total_incl_tax');
 
             $table->decimal('shipping_amount_incl_tax', 12, 4)->default(0)->after('base_sub_total_incl_tax');
@@ -33,6 +39,12 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('orders', function (Blueprint $table) {
+            $table->dropColumn('shipping_tax_amount');
+            $table->dropColumn('base_shipping_tax_amount');
+
+            $table->dropColumn('shipping_tax_refunded');
+            $table->dropColumn('base_shipping_tax_refunded');
+
             $table->dropColumn('sub_total_incl_tax');
             $table->dropColumn('base_sub_total_incl_tax');
 
