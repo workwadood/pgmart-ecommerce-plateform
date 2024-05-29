@@ -3,17 +3,9 @@
 namespace Webkul\Shop\Http\Controllers;
 
 use Illuminate\Support\Facades\Crypt;
-use Webkul\DataGrid\Repositories\SavedFilterRepository;
 
 class DataGridController extends Controller
 {
-    /**
-     * Create a new controller instance.
-     */
-    public function __construct(protected SavedFilterRepository $savedFilterRepository)
-    {
-    }
-
     /**
      * Look up.
      */
