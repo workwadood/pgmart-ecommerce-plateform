@@ -2,7 +2,10 @@
 
 namespace Webkul\DataTransfer\Helpers\Sources;
 
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Storage;
+use PhpOffice\PhpSpreadsheet\Spreadsheet;
+use PhpOffice\PhpSpreadsheet\Writer\Csv as CSVWriter;
 
 class CSV extends AbstractSource
 {
@@ -75,5 +78,60 @@ class CSV extends AbstractSource
         rewind($this->reader);
 
         parent::rewind();
+    }
+
+    /**
+     * Generate error report.
+     */
+    public function generateErrorReport(array $errors): string
+    {
+        $this->rewind();
+
+        $spreadsheet = new Spreadsheet();
+
+        $sheet = $spreadsheet->getActiveSheet();
+
+        /**
+         * Add headers with extra error column.
+         */
+        $sheet->fromArray(
+            [array_merge($this->getColumnNames(), [
+                'errors',
+            ])],
+            null,
+            'A1'
+        );
+
+        $rowNumber = 2;
+
+        while ($this->valid()) {
+            try {
+                $rowData = $this->current();
+            } catch (\InvalidArgumentException $e) {
+                $this->next();
+
+                continue;
+            }
+
+            $rowErrors = $errors[$this->getCurrentRowNumber()] ?? [];
+
+            if (! empty($rowErrors)) {
+                $rowErrors = Arr::pluck($rowErrors, 'message');
+            }
+
+            $rowData[] = implode('|', $rowErrors);
+
+            $sheet->fromArray([$rowData], null, 'A'.$rowNumber++);
+
+            $this->next();
+        }
+
+        $writer = new CSVWriter($spreadsheet);
+
+        $writer->setDelimiter(',');
+
+        $writer->save(Storage::disk('private')->path($errorFilePath = 'imports/'.time().'-error-report.csv'));
+
+        return $errorFilePath;
     }
 }
