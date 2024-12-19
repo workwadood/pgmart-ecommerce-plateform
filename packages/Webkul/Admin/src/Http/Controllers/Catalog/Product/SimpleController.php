@@ -27,6 +27,10 @@ class SimpleController extends Controller
                 'product',
                 'customizable_option_prices',
             ])->get(),
+
+            'meta' => [
+                'initial_price' => $product->getTypeInstance()->getMinimalPrice(),
+            ],
         ]);
     }
 }

@@ -1,25 +1,25 @@
 {!! view_render_event('bagisto.admin.sales.order.create.types.simple.before') !!}
 
-<v-product-customizable-options
+<v-simple-product-customizable-options
     :errors="errors"
     :product-options="selectedProductOptions"
-></v-product-customizable-options>
+></v-simple-product-customizable-options>
 
 {!! view_render_event('bagisto.admin.sales.order.create.types.simple.after') !!}
 
 @pushOnce('scripts')
     <script
         type="text/x-template"
-        id="v-product-customizable-options-template"
+        id="v-simple-product-customizable-options-template"
     >
         <div class="">
-            <v-product-customizable-option-item
+            <v-simple-product-customizable-option-item
                 :key="index"
                 :option="option"
                 v-for="(option, index) in options"
                 @priceUpdated="priceUpdated"
             >
-            </v-product-customizable-option-item>
+            </v-simple-product-customizable-option-item>
 
             <div class="p-4">
                 <div class="my-5 flex items-center justify-between">
@@ -37,7 +37,7 @@
 
     <script
         type="text/x-template"
-        id="v-product-customizable-option-item-template"
+        id="v-simple-product-customizable-option-item-template"
     >
         <div class="border-b border-[#E9E9E9] p-4">
             <x-admin::form.control-group>
@@ -356,14 +356,16 @@
     </script>
 
     <script type="module">
-        app.component('v-product-customizable-options', {
-            template: '#v-product-customizable-options-template',
+        app.component('v-simple-product-customizable-options', {
+            template: '#v-simple-product-customizable-options-template',
 
             props: ['errors', 'productOptions'],
 
             data: function() {
                 return {
                     isLoading: false,
+
+                    initialPrice: 0,
 
                     options: [],
 
@@ -373,7 +375,7 @@
 
             computed: {
                 formattedTotalPrice: function() {
-                    let totalPrice = 0;
+                    let totalPrice = parseFloat(this.initialPrice);
 
                     for (let price of this.prices) {
                         totalPrice += parseFloat(price.price);
@@ -393,6 +395,8 @@
 
                     this.$axios.get("{{ route('admin.catalog.products.simple.customizable-options', ':replace') }}".replace(':replace', this.productOptions.product.id))
                         .then(response => {
+                            this.initialPrice = response.data.meta.initial_price;
+
                             this.options = response.data.data.map((option) => {
                                 if (! this.canHaveMultiplePriceOptions(option.type)) {
                                     return {
@@ -420,8 +424,6 @@
                                 };
                             });
 
-                            console.log(this.options);
-
                             this.prices = this.options.map((option) => {
                                 return {
                                     option_id: option.id,
@@ -446,8 +448,8 @@
             }
         });
 
-        app.component('v-product-customizable-option-item', {
-            template: '#v-product-customizable-option-item-template',
+        app.component('v-simple-product-customizable-option-item', {
+            template: '#v-simple-product-customizable-option-item-template',
 
             emits: ['priceUpdated'],
 
