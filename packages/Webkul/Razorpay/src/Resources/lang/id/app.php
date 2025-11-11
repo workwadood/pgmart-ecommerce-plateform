@@ -1,0 +1,15 @@
+<?php
+
+return [
+    'drop-in-ui' => [
+        'title' => 'Razorpay',
+    ],
+
+    'response' => [
+        'payment' => [
+            'cancelled' => 'Pembayaran Razorpay telah dibatalkan.',
+        ],
+
+        'something-went-wrong' => 'Ada yang salah.',
+    ],
+];
