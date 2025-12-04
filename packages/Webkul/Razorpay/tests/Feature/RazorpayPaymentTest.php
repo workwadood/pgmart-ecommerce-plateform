@@ -18,36 +18,42 @@ use Webkul\Sales\Models\OrderTransaction;
 
 beforeEach(function () {
     CoreConfig::factory()->create([
-        'code'  => 'sales.payment_methods.razorpay.active',
-        'value' => '1',
+        'code'         => 'sales.payment_methods.razorpay.active',
+        'value'        => '1',
+        'channel_code' => 'default',
     ]);
 
     CoreConfig::factory()->create([
-        'code'  => 'sales.payment_methods.razorpay.sandbox',
-        'value' => '1',
+        'code'         => 'sales.payment_methods.razorpay.sandbox',
+        'value'        => '1',
+        'channel_code' => 'default',
     ]);
 
     CoreConfig::factory()->create([
-        'code'  => 'sales.payment_methods.razorpay.test_client_id',
-        'value' => 'rzp_test_fake_key',
+        'code'         => 'sales.payment_methods.razorpay.test_client_id',
+        'value'        => 'rzp_test_fake_key',
+        'channel_code' => 'default',
     ]);
 
     CoreConfig::factory()->create([
-        'code'  => 'sales.payment_methods.razorpay.test_client_secret',
-        'value' => 'fake_test_secret',
+        'code'         => 'sales.payment_methods.razorpay.test_client_secret',
+        'value'        => 'fake_test_secret',
+        'channel_code' => 'default',
     ]);
 });
 
 it('redirects back when razorpay credentials are invalid', function () {
     // Arrange
     CoreConfig::factory()->create([
-        'code'  => 'sales.payment_methods.razorpay.test_client_id',
-        'value' => '',
+        'code'         => 'sales.payment_methods.razorpay.test_client_id',
+        'value'        => '',
+        'channel_code' => 'default',
     ]);
 
     CoreConfig::factory()->create([
-        'code'  => 'sales.payment_methods.razorpay.test_client_secret',
-        'value' => '',
+        'code'         => 'sales.payment_methods.razorpay.test_client_secret',
+        'value'        => '',
+        'channel_code' => 'default',
     ]);
 
     // Act
